@@ -1,0 +1,14 @@
+# Install compatible CPU torch and torchvision first (see README).
+torch>=2.4
+torchvision>=0.19
+grad-cam
+numpy
+pandas
+matplotlib
+Pillow
+opencv-python
+scikit-learn
+scipy==1.15.3
+tqdm
+
+openpyxl
