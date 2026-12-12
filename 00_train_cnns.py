@@ -45,6 +45,8 @@ def make_model(name, pretrained):
         # Preserve torchvision's pretrained input transform; only main head used.
         kw.update(transform_input=True,aux_logits=pretrained,init_weights=False)
     m=builder(**kw)
+    if name == 'EfficientNet-B0':
+    m.classifier[0] = nn.Dropout(p=0.5, inplace=True)
     if name in ('AlexNet','MobileNetV2','EfficientNet-B0'):
         m.classifier[-1]=nn.Linear(m.classifier[-1].in_features,2)
     elif name=='DenseNet121':m.classifier=nn.Linear(m.classifier.in_features,2)
